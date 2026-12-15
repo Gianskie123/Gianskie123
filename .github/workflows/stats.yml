@@ -1,6 +1,8 @@
 # Rebuilds the charts in README.md ("By the Numbers").
-# - Year chart (metrics/year.svg): works with the built-in token.
-# - Languages chart (metrics/languages.svg): needs a METRICS_TOKEN repository
+# - Year chart (metrics/year-{dark,light}.svg + metrics/lanes.json): works with
+#   the built-in token; private lanes are only refreshed when METRICS_TOKEN exists.
+# - Languages chart (metrics/languages-{dark,light}.svg) and Commit times
+#   (metrics/commit-times-{dark,light}.svg): need a METRICS_TOKEN repository
 #   secret that can read private repos; skipped (not failed) until it exists.
 name: Profile charts
 
@@ -10,7 +12,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/stats.yml", ".github/milestones.json", ".github/scripts/**"]
+    paths: [".github/workflows/stats.yml", ".github/scripts/**"]
 
 permissions:
   contents: write
@@ -30,7 +32,8 @@ jobs:
       - name: Year chart
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python3 .github/scripts/ridge_chart.py
+          FULL_DATA: ${{ env.HAS_TOKEN == 'true' && '1' || '0' }}
+        run: python3 .github/scripts/year_chart.py
 
       - name: Languages chart
         if: env.HAS_TOKEN == 'true'
@@ -38,9 +41,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: python3 .github/scripts/languages_chart.py
 
+      - name: Commit times
+        if: env.HAS_TOKEN == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: python3 .github/scripts/commit_times.py
+
       - name: Token notice
         if: env.HAS_TOKEN != 'true'
-        run: echo "::notice::METRICS_TOKEN not set - languages chart keeps its last committed version."
+        run: echo "::notice::METRICS_TOKEN not set - lanes, languages and commit times keep their last committed versions."
 
       - name: Commit charts
         run: |
