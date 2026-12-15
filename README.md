@@ -12,11 +12,17 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=Developer+%7C+Student+%7C+Builder;I+turn+coffee+into+code+☕;Currently+learning+something+new+every+day;Debugging+is+my+cardio+HAHAHA" alt="Typing SVG" />
 </p>
 
-<!-- QUICK BADGES -->
+<!-- SHORT DESCRIPTION -->
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Gianskie123&color=7c3aed&style=flat-square&label=Profile+Views" />
-  <a href="https://github.com/Gianskie123?tab=followers"><img src="https://img.shields.io/github/followers/Gianskie123?label=Followers&style=flat-square&color=7c3aed" /></a>
-  <a href="https://github.com/Gianskie123?tab=repositories"><img src="https://img.shields.io/github/stars/Gianskie123?label=Stars&style=flat-square&color=7c3aed" /></a>
+I believe data holds stories that can help people understand problems and make better decisions. What excites me is finding those stories—and building the tools that make them useful.
+</p>
+
+<p align="center">
+As a Data Science student, I approach every project with curiosity and a commitment to presenting evidence honestly. I strive to communicate findings clearly, acknowledge uncertainty, and challenge my own assumptions along the way.
+</p>
+
+<p align="center">
+I’m also expanding my skills in machine learning, artificial intelligence, and data engineering. From building reliable data systems to developing models and sharing insights, I want to use data to create meaningful impact.
 </p>
 
 ---
@@ -26,8 +32,8 @@
 ```js
 const me = {
   location:   "[City, Country]",
-  currently:  "[Studying / Working at ...]",
-  learning:   ["[Tech 1]", "[Tech 2]"],
+  currently:  "Data Science student",
+  learning:   ["Machine Learning", "AI", "Data Engineering"],
   funFact:    "I laugh at my own bugs HAHAHA",
   askMeAbout: ["[Topic 1]", "[Topic 2]"],
 };
@@ -37,40 +43,71 @@ const me = {
 
 ### 🛠️ Tech Stack
 
-**Languages**
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,js,php,html,css&perline=6" />
-</p>
+<h4 align="center">Languages</h4>
 
-**Frontend**
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=react,vite,tailwind,materialui,figma&perline=6" />
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python" /><br /><sub><b>Python</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br /><sub><b>TypeScript</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=js" width="48" height="48" alt="JavaScript" /><br /><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=php" width="48" height="48" alt="PHP" /><br /><sub><b>PHP</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=html" width="48" height="48" alt="HTML" /><br /><sub><b>HTML</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=css" width="48" height="48" alt="CSS" /><br /><sub><b>CSS</b></sub></td>
+  </tr>
+</table>
 
-**Backend & Data**
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=fastapi,mysql,docker,nodejs&perline=6" />
-</p>
+<h4 align="center">Frontend</h4>
 
-**AI / ML & Data Science**
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=tensorflow,sklearn&perline=6" />
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
-  <img src="https://img.shields.io/badge/XGBoost-1E6FBA?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
-  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
-  <img src="https://img.shields.io/badge/Earth_Engine-4285F4?style=for-the-badge&logo=google&logoColor=white" />
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" /><br /><sub><b>React</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=vite" width="48" height="48" alt="Vite" /><br /><sub><b>Vite</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="Tailwind CSS" /><br /><sub><b>Tailwind CSS</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=materialui" width="48" height="48" alt="Material UI" /><br /><sub><b>Material UI</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=figma" width="48" height="48" alt="Figma" /><br /><sub><b>Figma</b></sub></td>
+  </tr>
+</table>
 
-**Tools**
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,vscode&perline=6" />
-</p>
+<h4 align="center">Backend & Data</h4>
+
+<table align="center">
+  <tr>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=fastapi" width="48" height="48" alt="FastAPI" /><br /><sub><b>FastAPI</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=mysql" width="48" height="48" alt="MySQL" /><br /><sub><b>MySQL</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=docker" width="48" height="48" alt="Docker" /><br /><sub><b>Docker</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js" /><br /><sub><b>Node.js</b></sub></td>
+  </tr>
+</table>
+
+<h4 align="center">AI / ML & Data Science</h4>
+
+<table align="center">
+  <tr>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=tensorflow" width="48" height="48" alt="TensorFlow" /><br /><sub><b>TensorFlow</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=sklearn" width="48" height="48" alt="scikit-learn" /><br /><sub><b>scikit-learn</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="48" height="48" alt="pandas" /><br /><sub><b>pandas</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="48" height="48" alt="NumPy" /><br /><sub><b>NumPy</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" width="48" height="48" alt="Jupyter" /><br /><sub><b>Jupyter</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg" width="48" height="48" alt="Streamlit" /><br /><sub><b>Streamlit</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/plotly/plotly-original.svg" width="48" height="48" alt="Plotly" /><br /><sub><b>Plotly</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="48" height="48" alt="OpenCV" /><br /><sub><b>OpenCV</b></sub></td>
+    <td align="center" width="96"><img src="https://cdn.simpleicons.org/googleearthengine" width="48" height="48" alt="Earth Engine" /><br /><sub><b>Earth Engine</b></sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Also: XGBoost</sub></p>
+
+<h4 align="center">Tools</h4>
+
+<table align="center">
+  <tr>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=git" width="48" height="48" alt="Git" /><br /><sub><b>Git</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=github" width="48" height="48" alt="GitHub" /><br /><sub><b>GitHub</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=vscode" width="48" height="48" alt="VS Code" /><br /><sub><b>VS Code</b></sub></td>
+  </tr>
+</table>
 
 ---
 
