@@ -1,7 +1,8 @@
 """Which repos belong to which project, so charts count work per project.
 
 Several repos can be one project (AviLight is three repos plus a collaborator's
-fork). Keys are full names; repos not listed fall back to their bare name.
+fork). Keys are full names; public repos not listed fall back to their bare name, but
+unlisted private repos are never named (they show as "Private project").
 """
 
 SKIP = {"Environment-Files", "Gianskie123"}    # secrets store, profile repo
@@ -24,9 +25,14 @@ PROJECTS = {
     "ntsqvl/prism": "Prism",
 }
 
-def project_of(full_name: str) -> str | None:
+PRIVATE_LABEL = "Private project"
+
+
+def project_of(full_name: str, private: bool = False) -> str | None:
     """Display label for "owner/name", or None for repos that are skipped."""
     name = full_name.split("/")[-1]
     if name in SKIP:
         return None
-    return PROJECTS.get(full_name, name)
+    if full_name in PROJECTS:
+        return PROJECTS[full_name]
+    return PRIVATE_LABEL if private else name

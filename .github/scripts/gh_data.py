@@ -24,7 +24,7 @@ def _request(token, url, data=None):
     headers = {"Authorization": f"bearer {token}", "Accept": "application/vnd.github+json"}
     if data is not None:
         headers["Content-Type"] = "application/json"
-    return urllib.request.urlopen(urllib.request.Request(url, data, headers))
+    return urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=30)
 
 
 def _gql(token, query, variables):
@@ -48,10 +48,15 @@ def _rest_pages(token, path):
 
 
 def _own_repos(user, token):
-    """Full names of own, non-fork repos, minus the skipped ones."""
+    """Own, non-fork repos minus the skipped ones: full name -> is private."""
     repos = _rest_pages(token, "/user/repos?affiliation=owner&per_page=100")
-    return [r["full_name"] for r in repos
-            if r["owner"]["login"] == user and not r["fork"] and r["name"] not in SKIP]
+    return {r["full_name"]: bool(r.get("private")) for r in repos
+            if r["owner"]["login"] == user and not r["fork"] and r["name"] not in SKIP}
+
+
+def private_repos(user, token) -> set[str]:
+    """Full names of own private repos (charts must not publish unmapped ones by name)."""
+    return {name for name, private in _own_repos(user, token).items() if private}
 
 
 def contribution_weeks(user, token):
@@ -85,11 +90,12 @@ def own_commits(user, token, since):
 
 
 def others_commit_days(user, token):
-    """(repo full name, day, commits) for repos not owned by `user`."""
+    """(repo full name, day, commits, is private) for repos not owned by `user`."""
     q = """query($u:String!){user(login:$u){contributionsCollection{commitContributionsByRepository(maxRepositories:100){
-           repository{nameWithOwner owner{login}} contributions(first:100){nodes{occurredAt commitCount}}}}}}"""
+           repository{nameWithOwner isPrivate owner{login}} contributions(first:100){nodes{occurredAt commitCount}}}}}}"""
     repos = _gql(token, q, {"u": user})["user"]["contributionsCollection"]["commitContributionsByRepository"]
-    return [(r["repository"]["nameWithOwner"], date.fromisoformat(n["occurredAt"][:10]), n["commitCount"])
+    return [(r["repository"]["nameWithOwner"], date.fromisoformat(n["occurredAt"][:10]), n["commitCount"],
+             bool(r["repository"]["isPrivate"]))
             for r in repos if r["repository"]["owner"]["login"] != user
             for n in r["contributions"]["nodes"]]
 
