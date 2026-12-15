@@ -91,12 +91,10 @@ const me = {
 | Project | Description | Stack |
 |---|---|---|
 | **🦉 AviLight** 🔒 | Thesis: how artificial light at night affects bird species richness, using satellite night-light data, biodiversity records and ML/DL models | `Python` `PHP` `TensorFlow` `XGBoost` `Earth Engine` `Docker` |
-| **🛒 SellerWise** 🔒 | Revenue and expense tracker for our family's print-and-ship Shopee business | `FastAPI` `SQLAlchemy` `React 19` `TypeScript` `Tailwind` |
-| [**🚀 AviTrend PH**](https://github.com/Gianskie123/NASA-Space-Apps-Challenge) | Team STATYX's NASA Space Apps Challenge entry | `Python` `Streamlit` `Plotly` `pandas` |
-| **👕 Drape** 🔒 | Image-processing web app | `FastAPI` `OpenCV` `React` `Vite` |
-| [**🛡️ Recall**](https://github.com/Gianskie123/Recall) | Security reviewer tool | `JavaScript` `Node.js` |
+| **🛒 SellerWise** 🔒 🚧 | Revenue and expense tracker for a print-and-ship business model. *Ongoing project.* | `FastAPI` `SQLAlchemy` `React 19` `TypeScript` `Tailwind` |
+| [**📚 Recall**](https://github.com/Gianskie123/Recall) | A reviewer tool tailored for QuizFetch, made for FEU Tech students preparing for their major examinations | `JavaScript` `Node.js` |
 
-<sub>🔒 = private repo</sub>
+<sub>🔒 = private repo · 🚧 = ongoing</sub>
 
 ---
 
