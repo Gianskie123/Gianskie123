@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from gh_data import repo_languages
+from gh_data import private_repos, repo_languages
 from projects import project_of
 from theme import FONT, write_pair
 
@@ -22,6 +22,8 @@ LANGS = ["Python", "TypeScript", "JavaScript", "PHP"]   # programming languages 
 THRESHOLD = 0.05
 
 W, SQUARE, PITCH, LABEL_W, ROW_H, TOP = 440, 23, 30, 100, 36, 36
+COUNT_W = 30                                 # room for the count text after the squares
+METRICS = Path(__file__).resolve().parents[2] / "metrics"
 
 
 def count_projects(langs: dict[str, dict[str, int]]) -> tuple[int, dict[str, int]]:
@@ -52,13 +54,16 @@ def render(n_projects: int, counts: dict[str, int], t: dict) -> str:
          f'role="img" aria-label="{escape(label)}">',
          f'<text x="0" y="18" font-family="{FONT}" font-size="15" font-weight="700" fill="{t["ink"]}">Languages '
          f'<tspan font-weight="400" font-size="12" fill="{t["muted"]}">· projects using each, of {n_projects}</tspan></text>']
+    pitch = min(PITCH, (W - 4 - LABEL_W - COUNT_W) / max(n_projects, 1))   # shrink so many projects still fit
+    square = pitch * SQUARE / PITCH
+    rx = 5 * square / SQUARE
     for k, (lang, c) in enumerate(rows):
         y = TOP + k * ROW_H
         s.append(f'<text x="0" y="{y+17}" font-family="{FONT}" font-size="13" font-weight="600" fill="{t["ink"]}">{lang}</text>')
         for j in range(n_projects):
             fill = t["acc"] if j < c else t["track"]
-            s.append(f'<rect x="{LABEL_W+j*PITCH}" y="{y}" width="{SQUARE}" height="{SQUARE}" rx="5" fill="{fill}"/>')
-        s.append(f'<text x="{LABEL_W+n_projects*PITCH+8}" y="{y+17}" font-family="{FONT}" font-size="13" font-weight="700" fill="{t["ink"]}">{c}</text>')
+            s.append(f'<rect x="{LABEL_W+j*pitch:.1f}" y="{y}" width="{square:.1f}" height="{square:.1f}" rx="{rx:.1f}" fill="{fill}"/>')
+        s.append(f'<text x="{LABEL_W+n_projects*pitch+8:.1f}" y="{y+17}" font-family="{FONT}" font-size="13" font-weight="700" fill="{t["ink"]}">{c}</text>')
     s.append("</svg>")
     return "\n".join(s)
 
@@ -67,9 +72,11 @@ def main() -> None:
     user, token = os.environ["USERNAME"], os.environ["GITHUB_TOKEN"]
     langs = repo_languages(user, token)
     n, counts = count_projects(langs)
-    write_pair(Path("metrics"), "languages", lambda t: render(n, counts, t))
-    for repo, by_lang in sorted(langs.items()):
-        print(f"  {repo}: {by_lang}")
+    write_pair(METRICS, "languages", lambda t: render(n, counts, t))
+    # Public Actions log: project labels only, never private repo names or sizes.
+    private = private_repos(user, token)
+    for label in sorted({project_of(r, r in private) for r, b in langs.items() if sum(b.values())} - {None}):
+        print(f"  {label}")
     print(f"{n} projects: {counts}")
 
 

@@ -16,6 +16,7 @@ from gh_data import Commit, own_commits
 from theme import FONT, write_pair
 
 MANILA = timezone(timedelta(hours=8))
+METRICS = Path(__file__).resolve().parents[2] / "metrics"
 W, L, T, CW, CH = 440, 34, 36, 16.5, 19
 H = T + 7 * CH + 26
 
@@ -35,19 +36,20 @@ def _busiest(g: Counter) -> str:
     by_hour = Counter()
     for (_, h), c in g.items():
         by_hour[h] += c
-    top = sorted(h for h, _ in by_hour.most_common(3))
-    return f"{_hour_label(top[0])}–{_hour_label(top[-1] + 1)}"
+    top = [_hour_label(h) for h in sorted(h for h, _ in by_hour.most_common(3))]
+    return ", ".join(top[:-1]) + " and " + top[-1] if len(top) > 1 else top[0]
 
 
 def render(n: int, g: Counter, t: dict) -> str:
     mx = max(g.values(), default=1)
-    label = f"When I commit: {n} commits"
+    noun = "commit" if n == 1 else "commits"
+    label = f"When I commit: {n} {noun}"
     if g:
         label += f", busiest {_busiest(g)} Manila time"
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'role="img" aria-label="{escape(label)}">',
          f'<text x="0" y="18" font-family="{FONT}" font-size="15" font-weight="700" fill="{t["ink"]}">When I commit '
-         f'<tspan font-weight="400" font-size="12" fill="{t["muted"]}">· {n} commits, Manila time</tspan></text>']
+         f'<tspan font-weight="400" font-size="12" fill="{t["muted"]}">· {n} {noun}, Manila time</tspan></text>']
     for d, name in enumerate("MTWTFSS"):
         s.append(f'<text x="{L-12}" y="{T+d*CH+CH/2+4:.1f}" text-anchor="end" font-family="{FONT}" font-size="11" fill="{t["muted"]}">{name}</text>')
         for h in range(24):
@@ -69,7 +71,7 @@ def main() -> None:
     since = datetime.now(timezone.utc) - timedelta(days=365)
     commits = own_commits(user, token, since)
     g = grid(commits)
-    write_pair(Path("metrics"), "commit-times", lambda t: render(len(commits), g, t))
+    write_pair(METRICS, "commit-times", lambda t: render(len(commits), g, t))
     by_hour = Counter()
     for (_, h), c in g.items():
         by_hour[h] += c

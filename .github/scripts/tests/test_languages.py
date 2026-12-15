@@ -58,3 +58,11 @@ def test_rows_sorted_and_zero_omitted():
 
 def test_inside():
     assert_inside(render(8, {"Python": 6, "TypeScript": 2, "JavaScript": 2, "PHP": 2}, DARK), 440)
+
+
+def test_inside_many_projects():
+    for n in (11, 14, 20):
+        svg = render(n, {"Python": n, "TypeScript": 3, "JavaScript": 0, "PHP": 1}, DARK)
+        assert_inside(svg, 440)
+        count_xs = [float(x) for x in re.findall(r'<text x="([\d.]+)"[^>]*font-weight="700"[^>]*>\d+</text>', svg)]
+        assert count_xs and all(x + 20 <= 436 for x in count_xs)

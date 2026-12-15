@@ -34,3 +34,16 @@ def test_inside():
         ElementTree.fromstring(svg)
         assert_inside(svg, 440)
         assert 'role="img"' in svg and "When I commit: 2 commits" in svg
+
+
+def test_busiest_lists_hours_individually():
+    # Manila hours 20, 21, 22 (UTC 12, 13, 14), the busiest three
+    cs = [commit(f"2026-03-04T{h:02d}:00:00Z") for h in (12, 12, 13, 13, 14, 14, 3)]
+    svg = render(len(cs), grid(cs), THEMES["dark"])
+    assert "busiest 8pm, 9pm and 10pm Manila time" in svg
+
+
+def test_singular_commit():
+    svg = render(1, grid([commit("2026-03-04T12:00:00Z")]), THEMES["dark"])
+    assert "When I commit: 1 commit," in svg and "· 1 commit, Manila" in svg
+    assert "1 commits" not in svg

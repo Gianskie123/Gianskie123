@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" role="img" aria-label="Languages by number of projects: Python 6 of 8, TypeScript 2 of 8, JavaScript 2 of 8, PHP 2 of 8">
 <text x="0" y="18" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3">Languages <tspan font-weight="400" font-size="12" fill="#8b949e">· projects using each, of 8</tspan></text>
 <text x="0" y="53" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Python</text>
-<rect x="100" y="36" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="130" y="36" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="160" y="36" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="190" y="36" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="220" y="36" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="250" y="36" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="280" y="36" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="310" y="36" width="23" height="23" rx="5" fill="#21262d"/>
-<text x="348" y="53" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">6</text>
+<rect x="100.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="130.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="160.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="190.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="220.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="250.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="280.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="310.0" y="36" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<text x="348.0" y="53" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">6</text>
 <text x="0" y="89" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">TypeScript</text>
-<rect x="100" y="72" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="130" y="72" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="160" y="72" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="190" y="72" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="220" y="72" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="250" y="72" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="280" y="72" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="310" y="72" width="23" height="23" rx="5" fill="#21262d"/>
-<text x="348" y="89" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">2</text>
+<rect x="100.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="130.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="160.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="190.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="220.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="250.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="280.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="310.0" y="72" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<text x="348.0" y="89" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">2</text>
 <text x="0" y="125" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">JavaScript</text>
-<rect x="100" y="108" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="130" y="108" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="160" y="108" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="190" y="108" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="220" y="108" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="250" y="108" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="280" y="108" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="310" y="108" width="23" height="23" rx="5" fill="#21262d"/>
-<text x="348" y="125" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">2</text>
+<rect x="100.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="130.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="160.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="190.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="220.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="250.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="280.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="310.0" y="108" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<text x="348.0" y="125" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">2</text>
 <text x="0" y="161" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">PHP</text>
-<rect x="100" y="144" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="130" y="144" width="23" height="23" rx="5" fill="#f59e0b"/>
-<rect x="160" y="144" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="190" y="144" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="220" y="144" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="250" y="144" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="280" y="144" width="23" height="23" rx="5" fill="#21262d"/>
-<rect x="310" y="144" width="23" height="23" rx="5" fill="#21262d"/>
-<text x="348" y="161" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">2</text>
+<rect x="100.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="130.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#f59e0b"/>
+<rect x="160.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="190.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="220.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="250.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="280.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<rect x="310.0" y="144" width="23.0" height="23.0" rx="5.0" fill="#21262d"/>
+<text x="348.0" y="161" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">2</text>
 </svg>
