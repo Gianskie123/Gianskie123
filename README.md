@@ -90,7 +90,7 @@ const me = {
 -->
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Gianskie123&bg_color=0f0c29&color=c4b5fd&line=a78bfa&point=f472b6&area=true&area_color=a78bfa&hide_border=true&radius=12&custom_title=Contributions%20in%20the%20last%2031%20days" width="100%" alt="Activity graph" />
+  <img src="metrics/activity.svg" width="100%" alt="Contributions in the last 31 days" />
 </p>
 
 <details>
