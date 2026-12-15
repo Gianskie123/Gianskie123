@@ -1,9 +1,8 @@
-# Builds the stats graphics shown in README.md.
-# - 3D contribution city: works right away.
-# - Languages + coding habits: need a METRICS_TOKEN repository secret
-#   (a personal access token that can read your private repos). Until it
-#   exists, those steps are skipped instead of failing.
-name: Profile stats
+# Rebuilds the charts in README.md ("By the Numbers").
+# - Year chart (metrics/year.svg): works with the built-in token.
+# - Languages chart (metrics/languages.svg): needs a METRICS_TOKEN repository
+#   secret that can read private repos; skipped (not failed) until it exists.
+name: Profile charts
 
 on:
   schedule:
@@ -11,75 +10,41 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/stats.yml", ".github/3d-contrib.json", ".github/scripts/**"]
+    paths: [".github/workflows/stats.yml", ".github/milestones.json", ".github/scripts/**"]
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-stats
+  group: profile-charts
 
 jobs:
-  city:
+  charts:
     runs-on: ubuntu-latest
+    env:
+      USERNAME: ${{ github.repository_owner }}
+      HAS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v5
-      - uses: yoshi389111/github-profile-3d-contrib@latest
+
+      - name: Year chart
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-          SETTING_JSON: .github/3d-contrib.json
-      - name: Activity graph
+        run: python3 .github/scripts/ridge_chart.py
+
+      - name: Languages chart
+        if: env.HAS_TOKEN == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-        run: python3 .github/scripts/activity_graph.py
-      - name: Commit graphics
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: python3 .github/scripts/languages_chart.py
+
+      - name: Token notice
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::METRICS_TOKEN not set - languages chart keeps its last committed version."
+
+      - name: Commit charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A profile-3d-contrib metrics/activity.svg
-          git diff --staged --quiet || (git commit -m "Update 3D city and activity graph" && git pull --rebase && git push)
-
-  metrics:
-    needs: city
-    runs-on: ubuntu-latest
-    env:
-      HAS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
-    steps:
-      - name: Token check
-        if: env.HAS_TOKEN != 'true'
-        run: echo "::notice::METRICS_TOKEN secret not set yet - skipping languages and habits charts."
-
-      - name: Languages (includes private repos)
-        if: env.HAS_TOKEN == 'true'
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics/languages.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          base: ""
-          config_timezone: Asia/Manila
-          repositories_affiliations: owner
-          repositories_skipped: Environment-Files
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          plugin_languages_details: percentage
-          plugin_languages_limit: 8
-          plugin_languages_categories: programming, markup
-          plugin_languages_ignored: html, css, batchfile, shell, powershell, dockerfile, mako
-
-      - name: Coding habits
-        if: env.HAS_TOKEN == 'true'
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics/habits.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          base: ""
-          config_timezone: Asia/Manila
-          plugin_habits: yes
-          plugin_habits_charts: yes
-          plugin_habits_charts_type: graph
-          plugin_habits_facts: yes
-          plugin_habits_trim: yes
-          plugin_habits_days: 30
-          plugin_habits_from: 300
+          git add metrics
+          git diff --staged --quiet || (git commit -m "Update profile charts" && git pull --rebase && git push)

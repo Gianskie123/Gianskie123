@@ -1,50 +1,38 @@
 <!-- ============================================================
-     GitHub Profile README — "Midnight Neon" theme
-     Fill in the remaining [brackets] (About Me + Connect).
-     Tech stack below is based on the dependencies in your repos.
+     GitHub Profile README — "Mt Pulag" theme
+     Graphics are built by scripts in .github/scripts/:
+       build_banner.py  -> assets/banner-pulag.svg (photo + drifting clouds)
+       build_trail.py   -> assets/stack-trail.svg
+       ridge_chart.py   -> metrics/year.svg       (daily, via Actions)
+       languages_chart.py -> metrics/languages.svg (needs METRICS_TOKEN)
+     Peak labels for the year chart live in .github/milestones.json
      ============================================================ -->
 
-<!-- HEADER: animated wave banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=Hi,%20I'm%20Gianskie%20👋&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38" />
+<img width="100%" src="assets/banner-pulag.svg" alt="Gianskie — Data Science Student. Sunrise over the sea of clouds at Mt Pulag." />
 
-<!-- TYPING TAGLINE -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=Developer+%7C+Student+%7C+Builder;I+turn+coffee+into+code+☕;Currently+learning+something+new+every+day;Debugging+is+my+cardio+HAHAHA" alt="Typing SVG" />
+  I believe data holds stories that help people understand problems and make better decisions.<br />
+  I approach every project with curiosity and a commitment to presenting evidence honestly.
 </p>
 
-<!-- SHORT DESCRIPTION -->
-<p align="center">
+<details>
+<summary><b>More about me</b></summary>
+<br />
+
 I believe data holds stories that can help people understand problems and make better decisions. What excites me is finding those stories—and building the tools that make them useful.
-</p>
 
-<p align="center">
 As a Data Science student, I approach every project with curiosity and a commitment to presenting evidence honestly. I strive to communicate findings clearly, acknowledge uncertainty, and challenge my own assumptions along the way.
-</p>
 
-<p align="center">
 I’m also expanding my skills in machine learning, artificial intelligence, and data engineering. From building reliable data systems to developing models and sharing insights, I want to use data to create meaningful impact.
-</p>
 
----
-
-### 🧑‍💻 About Me
-
-```js
-const me = {
-  location:   "[City, Country]",
-  currently:  "Data Science student",
-  learning:   ["Machine Learning", "AI", "Data Engineering"],
-  funFact:    "I laugh at my own bugs HAHAHA",
-  askMeAbout: ["[Topic 1]", "[Topic 2]"],
-};
-```
+</details>
 
 ---
 
 ### 🛠️ Tech Stack
 
 <p align="center">
-  <img src="assets/stack-pipeline.svg" width="100%" alt="My data pipeline: Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), Ship (FastAPI, React, Docker). Core languages: Python and TypeScript." />
+  <img src="assets/stack-trail.svg" width="100%" alt="How I work with data, as a trail: Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), Ship (FastAPI, React, Docker). Core languages: Python and TypeScript." />
 </p>
 
 <details>
@@ -74,45 +62,27 @@ const me = {
 
 ---
 
-### 📊 GitHub Activity
-
-<p align="center">
-  <img src="profile-3d-contrib/profile-purple.svg" width="100%" alt="3D contribution city" />
-</p>
-
-<!-- LANGUAGES + HABITS: enabled once the METRICS_TOKEN secret is added
-<table align="center">
-  <tr>
-    <td valign="top"><img src="metrics/languages.svg" alt="Most used languages, including private repos" /></td>
-    <td valign="top"><img src="metrics/habits.svg" alt="When I code" /></td>
-  </tr>
-</table>
--->
-
-<p align="center">
-  <img src="metrics/activity.svg" width="100%" alt="Contributions in the last 31 days" />
-</p>
-
-<details>
-<summary><b>🔍 More stats</b></summary>
-<br />
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Gianskie123&show_icons=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0f0c29&title_color=a78bfa&icon_color=a78bfa" />
-  <img height="170" src="https://streak-stats.demolab.com?user=Gianskie123&theme=tokyonight&hide_border=true&background=0f0c29&ring=a78bfa&fire=f472b6&currStreakLabel=a78bfa" />
-</p>
-</details>
-
----
-
 ### 🚀 Featured Projects
 
 | Project | Description | Stack |
 |---|---|---|
 | **🦉 AviLight** 🔒 | Thesis: how artificial light at night affects bird species richness, using satellite night-light data, biodiversity records and ML/DL models | `Python` `PHP` `TensorFlow` `XGBoost` `Earth Engine` `Docker` |
-| **🛒 SellerWise** 🔒 🚧 | Revenue and expense tracker for a print-and-ship business model. *Ongoing project.* | `FastAPI` `SQLAlchemy` `React 19` `TypeScript` `Tailwind` |
+| **🛒 SellerWise** 🔒 🧗 | Revenue and expense tracker for a print-and-ship business model | `FastAPI` `SQLAlchemy` `React 19` `TypeScript` `Tailwind` |
 | [**📚 Recall**](https://github.com/Gianskie123/Recall) | A reviewer tool tailored for QuizFetch, made for FEU Tech students preparing for their major examinations | `JavaScript` `Node.js` |
 
-<sub>🔒 = private repo · 🚧 = ongoing</sub>
+<sub>🔒 private repo · 🧗 still climbing (ongoing)</sub>
+
+---
+
+### 📈 By the Numbers
+
+<p align="center">
+  <img src="metrics/year.svg" width="100%" alt="Weekly contributions over the last year, with peaks labelled by project" />
+</p>
+
+<p align="center">
+  <img src="metrics/languages.svg" width="100%" alt="Number of my projects that use each language" />
+</p>
 
 ---
 
@@ -131,9 +101,10 @@ const me = {
 
 <p align="center">
   <a href="https://linkedin.com/in/[your-handle]"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://[your-portfolio].com"><img src="https://img.shields.io/badge/Portfolio-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
-  <a href="mailto:[your-email]"><img src="https://img.shields.io/badge/Email-f472b6?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://[your-portfolio].com"><img src="https://img.shields.io/badge/Portfolio-d97706?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+  <a href="mailto:[your-email]"><img src="https://img.shields.io/badge/Email-475569?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 </p>
 
-<!-- FOOTER -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer" />
+<img width="100%" src="assets/footer-clouds.svg" alt="" />
+
+<p align="center"><sub>Banner &amp; footer photo: <a href="https://commons.wikimedia.org/wiki/File:Mount_Pulag_2.jpg">“Mount Pulag 2”</a> by SoproniOli713, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped, with added text and animation; adaptation shared under the same licence).</sub></p>
