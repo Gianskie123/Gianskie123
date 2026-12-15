@@ -43,82 +43,64 @@ const me = {
 
 ### 🛠️ Tech Stack
 
-<h4 align="center">Languages</h4>
+<p align="center">
+  <img src="assets/stack-pipeline.svg" width="100%" alt="My data pipeline: Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), Ship (FastAPI, React, Docker). Core languages: Python and TypeScript." />
+</p>
+
+<details>
+<summary><b>🧰 Full toolbox</b></summary>
+<br />
 
 <table align="center">
   <tr>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=py" width="48" height="48" alt="Python" /><br /><sub><b>Python</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" /><br /><sub><b>TypeScript</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=js" width="48" height="48" alt="JavaScript" /><br /><sub><b>JavaScript</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=php" width="48" height="48" alt="PHP" /><br /><sub><b>PHP</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=html" width="48" height="48" alt="HTML" /><br /><sub><b>HTML</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=css" width="48" height="48" alt="CSS" /><br /><sub><b>CSS</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=js" width="40" height="40" alt="JavaScript" /><br /><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=php" width="40" height="40" alt="PHP" /><br /><sub><b>PHP</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=html" width="40" height="40" alt="HTML" /><br /><sub><b>HTML</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=css" width="40" height="40" alt="CSS" /><br /><sub><b>CSS</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=vite" width="40" height="40" alt="Vite" /><br /><sub><b>Vite</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=tailwind" width="40" height="40" alt="Tailwind CSS" /><br /><sub><b>Tailwind CSS</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=materialui" width="40" height="40" alt="Material UI" /><br /><sub><b>Material UI</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=figma" width="40" height="40" alt="Figma" /><br /><sub><b>Figma</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=nodejs" width="40" height="40" alt="Node.js" /><br /><sub><b>Node.js</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=git" width="40" height="40" alt="Git" /><br /><sub><b>Git</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=github" width="40" height="40" alt="GitHub" /><br /><sub><b>GitHub</b></sub></td>
+    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=vscode" width="40" height="40" alt="VS Code" /><br /><sub><b>VS Code</b></sub></td>
   </tr>
 </table>
 
-<h4 align="center">Frontend</h4>
-
-<table align="center">
-  <tr>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" /><br /><sub><b>React</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=vite" width="48" height="48" alt="Vite" /><br /><sub><b>Vite</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="Tailwind CSS" /><br /><sub><b>Tailwind CSS</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=materialui" width="48" height="48" alt="Material UI" /><br /><sub><b>Material UI</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=figma" width="48" height="48" alt="Figma" /><br /><sub><b>Figma</b></sub></td>
-  </tr>
-</table>
-
-<h4 align="center">Backend & Data</h4>
-
-<table align="center">
-  <tr>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=fastapi" width="48" height="48" alt="FastAPI" /><br /><sub><b>FastAPI</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=mysql" width="48" height="48" alt="MySQL" /><br /><sub><b>MySQL</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=docker" width="48" height="48" alt="Docker" /><br /><sub><b>Docker</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=nodejs" width="48" height="48" alt="Node.js" /><br /><sub><b>Node.js</b></sub></td>
-  </tr>
-</table>
-
-<h4 align="center">AI / ML & Data Science</h4>
-
-<table align="center">
-  <tr>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=tensorflow" width="48" height="48" alt="TensorFlow" /><br /><sub><b>TensorFlow</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=sklearn" width="48" height="48" alt="scikit-learn" /><br /><sub><b>scikit-learn</b></sub></td>
-    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="48" height="48" alt="pandas" /><br /><sub><b>pandas</b></sub></td>
-    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="48" height="48" alt="NumPy" /><br /><sub><b>NumPy</b></sub></td>
-    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" width="48" height="48" alt="Jupyter" /><br /><sub><b>Jupyter</b></sub></td>
-    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg" width="48" height="48" alt="Streamlit" /><br /><sub><b>Streamlit</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/plotly/plotly-original.svg" width="48" height="48" alt="Plotly" /><br /><sub><b>Plotly</b></sub></td>
-    <td align="center" width="96"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="48" height="48" alt="OpenCV" /><br /><sub><b>OpenCV</b></sub></td>
-    <td align="center" width="96"><img src="https://cdn.simpleicons.org/googleearthengine" width="48" height="48" alt="Earth Engine" /><br /><sub><b>Earth Engine</b></sub></td>
-  </tr>
-</table>
-
-
-<h4 align="center">Tools</h4>
-
-<table align="center">
-  <tr>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=git" width="48" height="48" alt="Git" /><br /><sub><b>Git</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=github" width="48" height="48" alt="GitHub" /><br /><sub><b>GitHub</b></sub></td>
-    <td align="center" width="96"><img src="https://skillicons.dev/icons?i=vscode" width="48" height="48" alt="VS Code" /><br /><sub><b>VS Code</b></sub></td>
-  </tr>
-</table>
+</details>
 
 ---
 
-### 📊 GitHub Stats
+### 📊 GitHub Activity
 
+<p align="center">
+  <img src="profile-3d-contrib/profile-purple.svg" width="100%" alt="3D contribution city" />
+</p>
+
+<!-- LANGUAGES + HABITS: enabled once the METRICS_TOKEN secret is added
+<table align="center">
+  <tr>
+    <td valign="top"><img src="metrics/languages.svg" alt="Most used languages, including private repos" /></td>
+    <td valign="top"><img src="metrics/habits.svg" alt="When I code" /></td>
+  </tr>
+</table>
+-->
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Gianskie123&bg_color=0f0c29&color=c4b5fd&line=a78bfa&point=f472b6&area=true&area_color=a78bfa&hide_border=true&radius=12&custom_title=Contributions%20in%20the%20last%2031%20days" width="100%" alt="Activity graph" />
+</p>
+
+<details>
+<summary><b>🔍 More stats</b></summary>
+<br />
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=Gianskie123&show_icons=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0f0c29&title_color=a78bfa&icon_color=a78bfa" />
+  <img height="170" src="https://streak-stats.demolab.com?user=Gianskie123&theme=tokyonight&hide_border=true&background=0f0c29&ring=a78bfa&fire=f472b6&currStreakLabel=a78bfa" />
 </p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Gianskie123&theme=tokyonight&hide_border=true&background=0f0c29&ring=a78bfa&fire=f472b6&currStreakLabel=a78bfa" />
-</p>
+</details>
 
 ---
 
