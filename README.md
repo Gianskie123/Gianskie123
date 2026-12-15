@@ -1,23 +1,14 @@
 <!-- ============================================================
      GitHub Profile README — "Mt Pulag" theme
      Graphics are built by scripts in .github/scripts/:
-       build_banner.py  -> assets/banner-pulag.svg (photo + drifting clouds)
-       build_trail.py   -> assets/stack-trail.svg
-       ridge_chart.py   -> metrics/year.svg       (daily, via Actions)
-       languages_chart.py -> metrics/languages.svg (needs METRICS_TOKEN)
-     Peak labels for the year chart live in .github/milestones.json
+       build_banner.py     -> assets/banner-pulag.svg, assets/footer-clouds.svg (photo + drifting clouds)
+       build_trail.py      -> assets/stack-trail-{dark,light}.svg
+       year_chart.py       -> metrics/year-{dark,light}.svg         (daily, via Actions)
+       languages_chart.py  -> metrics/languages-{dark,light}.svg    (needs METRICS_TOKEN)
+       commit_times.py     -> metrics/commit-times-{dark,light}.svg (needs METRICS_TOKEN)
      ============================================================ -->
 
-<img width="100%" src="assets/banner-pulag.svg" alt="Gianskie — Data Science Student. Sunrise over the sea of clouds at Mt Pulag." />
-
-<p align="center">
-  I believe data holds stories that help people understand problems and make better decisions.<br />
-  I approach every project with curiosity and a commitment to presenting evidence honestly.
-</p>
-
-<details>
-<summary><b>More about me</b></summary>
-<br />
+<img width="100%" src="assets/banner-pulag.svg" alt="Gianskie, Data Science Student. Clouds drifting over the sea of clouds at Mt Pulag." />
 
 I believe data holds stories that can help people understand problems and make better decisions. What excites me is finding those stories—and building the tools that make them useful.
 
@@ -25,14 +16,16 @@ As a Data Science student, I approach every project with curiosity and a commitm
 
 I’m also expanding my skills in machine learning, artificial intelligence, and data engineering. From building reliable data systems to developing models and sharing insights, I want to use data to create meaningful impact.
 
-</details>
-
 ---
 
 ### 🛠️ Tech Stack
 
 <p align="center">
-  <img src="assets/stack-trail.svg" width="100%" alt="How I work with data, as a trail: Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), Ship (FastAPI, React, Docker). Core languages: Python and TypeScript." />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-trail-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack-trail-light.svg" />
+    <img src="assets/stack-trail-dark.svg" width="100%" alt="Numbers to Narratives: five stages along a trail. Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), Ship (FastAPI, React, Docker)." />
+  </picture>
 </p>
 
 <details>
@@ -77,11 +70,24 @@ I’m also expanding my skills in machine learning, artificial intelligence, and
 ### 📈 By the Numbers
 
 <p align="center">
-  <img src="metrics/year.svg" width="100%" alt="Weekly contributions over the last year, with peaks labelled by project" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="metrics/year-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="metrics/year-light.svg" />
+    <img src="metrics/year-dark.svg" width="100%" alt="Weekly contributions over the last 12 months, with each project's active days lined up underneath" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="metrics/languages.svg" width="100%" alt="Number of my projects that use each language" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="metrics/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="metrics/languages-light.svg" />
+    <img src="metrics/languages-dark.svg" width="49%" alt="Number of my projects that use each language: Python 6 of 8, TypeScript 2 of 8, JavaScript 2 of 8, PHP 2 of 8" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="metrics/commit-times-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="metrics/commit-times-light.svg" />
+    <img src="metrics/commit-times-dark.svg" width="49%" alt="When I commit, by weekday and hour in Manila time; busiest in the evening" />
+  </picture>
 </p>
 
 ---
