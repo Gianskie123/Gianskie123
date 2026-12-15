@@ -97,7 +97,6 @@ const me = {
   </tr>
 </table>
 
-<p align="center"><sub>Also: XGBoost</sub></p>
 
 <h4 align="center">Tools</h4>
 
