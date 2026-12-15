@@ -81,12 +81,12 @@ I’m also expanding my skills in machine learning, artificial intelligence, and
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="metrics/languages-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="metrics/languages-light.svg" />
-    <img src="metrics/languages-dark.svg" width="49%" alt="Number of my projects that use each language: Python 6 of 8, TypeScript 2 of 8, JavaScript 2 of 8, PHP 2 of 8" />
+    <img src="metrics/languages-dark.svg" width="49%" alt="Number of my projects that use each language" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="metrics/commit-times-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="metrics/commit-times-light.svg" />
-    <img src="metrics/commit-times-dark.svg" width="49%" alt="When I commit, by weekday and hour in Manila time; busiest in the evening" />
+    <img src="metrics/commit-times-dark.svg" width="49%" alt="When I commit, by weekday and hour in Manila time" />
   </picture>
 </p>
 

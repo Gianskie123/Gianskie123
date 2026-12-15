@@ -23,6 +23,7 @@ concurrency:
 jobs:
   charts:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       USERNAME: ${{ github.repository_owner }}
       HAS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}

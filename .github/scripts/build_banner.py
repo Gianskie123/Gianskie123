@@ -2,7 +2,7 @@
 
 The banner is a cinemagraph: the real photo is the base layer and only the
 sea of clouds moves (drifting left to right, a seamless 80 s loop). Everything
-else (ridges, sun, grass) stays pixel-identical, so it still reads as a photo.
+else (ridges, sun, grass) stays still, so it still reads as a photo.
 How: a soft mask selects the bright, low-saturation cloud pixels; a mirrored
 tile of clean cloud texture slides under that mask.
 
@@ -89,13 +89,8 @@ banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" vi
 (assets / "banner-pulag.svg").write_text(banner, encoding="utf-8")
 print(f"banner: base {n_base//1024} KB, clouds {n_tile//1024} KB, mask {n_mask//1024} KB -> {len(banner)//1024} KB")
 
-# The footer's mist positions come from this seeded stream; replay the draws the old
-# banner mist consumed so footer-clouds.svg stays byte-identical.
-rnd = random.Random(11)
-for _ in range(-200, W + 260, 150):
-    rnd.uniform(-18, 18); rnd.uniform(120, 220); rnd.uniform(14, 26)
-
 # ---------- footer: thin strip of the sea of clouds ----------
+rnd = random.Random(11)                            # footer mist positions, independent of the banner
 FW, FH = 1800, 160
 ftop = int(SH * .36)
 strip = src.crop((0, ftop, SW, ftop + int(SW * FH / FW))).resize((FW, FH), Image.LANCZOS)
