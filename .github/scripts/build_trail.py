@@ -1,153 +1,210 @@
-"""Builds assets/stack-trail.svg: my data workflow as a trail up a mountain.
-Stage cards sit above a ridge; a hiker climbs from Basecamp (Collect) to the
-Summit (Ship). Summit height uses Mt Pulag's real elevation (2,926 m).
-Usage: python build_trail.py <icons_dir> <out_svg>
+"""Builds assets/stack-trail-{dark,light}.svg: the tech stack as a trail up Mt Pulag.
+
+"Numbers -> Narratives": five outlined stage cards step up a ridge, a hiker
+climbs from Basecamp (Collect) to the Summit (Ship), and each card's outline
+flashes as the hiker passes. No background panel and no card fills, so it sits
+directly on the README page in either colour scheme; faint contour lines fade in
+behind the cards. Summit height is Mt Pulag's real elevation (2,926 m).
+
+Usage: python build_trail.py <icons_dir> <out_dir>
 """
-import base64, math, sys, pathlib, random
+import base64
+import math
+import sys
+from pathlib import Path
 
-icons_dir = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2])
-RECOLOR = {"dv_pandas.svg": {"#130754": "#ffffff"}, "dv_plotly.svg": {"#3d4c73": "#c7d2fe"}}
+from theme import FONT, THEMES
 
-def data_uri(name):
-    s = (icons_dir / name).read_text(encoding="utf-8")
-    for a, b in RECOLOR.get(name, {}).items():
-        s = s.replace(a, b)
-    return "data:image/svg+xml;base64," + base64.b64encode(s.encode()).decode()
+W, H = 960, 440
+CW, GAP, X0 = 168, 18, 24          # card width, gap between cards, left margin
+WAY = [400, 382, 360, 338, 306]    # waypoint heights, Basecamp -> Summit
+DUR = 9.0                          # seconds per climb
+MONO = "Consolas, monospace"
+ARIA = ("Numbers to Narratives: Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), "
+        "Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), "
+        "Ship (FastAPI, React, Docker). Core: Python, TypeScript.")
 
-def icon(name, x, y, size):
-    if name.startswith("sk_"):
-        return f'<image href="{data_uri(name)}" x="{x}" y="{y}" width="{size}" height="{size}"/>'
-    pad = size * .18
-    return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size*.234:.1f}" fill="#242938"/>'
-            f'<image href="{data_uri(name)}" x="{x+pad:.1f}" y="{y+pad:.1f}" width="{size-2*pad:.1f}" height="{size-2*pad:.1f}"/>')
-
+# Trail-only look: icon tile colour and which skillicons variant suits the page.
+TRAIL = {
+    "dark":  dict(tile="#242938", sk="sk_"),
+    "light": dict(tile="#F4F2ED", sk="skl_"),
+}
+# Icons that vanish on their tile unless recoloured.
+RECOLOR = {
+    "dark": {"dv_pandas.svg": {"#130754": "#ffffff"}, "dv_plotly.svg": {"#3d4c73": "#c7d2fe"}},
+    "light": {"si_ee.svg": {"#ffffff": "#1f2328"}},
+}
 STAGES = [
-    ("01", "COLLECT",   "Gather &amp; store",   [("si_ee.svg", "Earth Engine"), ("sk_mysql.svg", "MySQL")]),
-    ("02", "PROCESS",   "Clean &amp; explore",  [("dv_pandas.svg", "pandas"), ("dv_numpy.svg", "NumPy"), ("dv_jupyter.svg", "Jupyter")]),
-    ("03", "MODEL",     "Train &amp; evaluate", [("sk_tensorflow.svg", "TensorFlow"), ("sk_sklearn.svg", "scikit-learn"), ("dv_opencv.svg", "OpenCV")]),
-    ("04", "VISUALIZE", "Tell the story",   [("dv_plotly.svg", "Plotly"), ("dv_streamlit.svg", "Streamlit")]),
-    ("05", "SHIP",      "Build &amp; deploy",   [("sk_fastapi.svg", "FastAPI"), ("sk_react.svg", "React"), ("sk_docker.svg", "Docker")]),
+    ("COLLECT", [("si_ee.svg", "Earth Engine"), ("sk_mysql.svg", "MySQL")]),
+    ("PROCESS", [("dv_pandas.svg", "pandas"), ("dv_numpy.svg", "NumPy"), ("dv_jupyter.svg", "Jupyter")]),
+    ("MODEL", [("sk_tensorflow.svg", "TensorFlow"), ("sk_sklearn.svg", "scikit-learn"), ("dv_opencv.svg", "OpenCV")]),
+    ("VISUALIZE", [("dv_plotly.svg", "Plotly"), ("dv_streamlit.svg", "Streamlit")]),
+    ("SHIP", [("sk_fastapi.svg", "FastAPI"), ("sk_react.svg", "React"), ("sk_docker.svg", "Docker")]),
 ]
-W, H = 960, 500
-CARD_W, GAP, X0, CARD_Y, CARD_H = 168, 18, 24, 112, 214
-DUR = 9.0
-FONT = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
-INK, MUTED, SUN, SAGE = "#e8edf2", "#94a3b8", "#f59e0b", "#8fa876"
-centers = [X0 + i * (CARD_W + GAP) + CARD_W / 2 for i in range(5)]
-n = len(STAGES)
+CX = [X0 + i * (CW + GAP) + CW / 2 for i in range(5)]   # waypoint x per stage
 
-# Ridge: rises left->right; waypoint heights chosen per stage
-WAY_Y = [452, 430, 404, 382, 352]
-def ridge_y(x):
-    """Interpolated trail height with small natural bumps."""
-    xs = [0] + centers + [W]
-    ys = [WAY_Y[0] + 12] + WAY_Y + [WAY_Y[-1] + 30]
+
+def ridge_y(x: float) -> float:
+    """Trail height at x: smoothstep between waypoints plus small natural bumps."""
+    xs = [0] + CX + [W]
+    ys = [WAY[0] + 10] + WAY + [WAY[-1] + 26]
     for k in range(len(xs) - 1):
         if xs[k] <= x <= xs[k + 1]:
-            t = (x - xs[k]) / (xs[k + 1] - xs[k])
-            t = t * t * (3 - 2 * t)                       # smoothstep
-            base = ys[k] + (ys[k + 1] - ys[k]) * t
-            bump = 5 * math.sin(x / 23) * math.sin(math.pi * t)
-            return base + bump
+            u = (x - xs[k]) / (xs[k + 1] - xs[k])
+            u = u * u * (3 - 2 * u)
+            return ys[k] + (ys[k + 1] - ys[k]) * u + 4 * math.sin(x / 23) * math.sin(math.pi * u)
     return ys[-1]
 
-trail = [(x, ridge_y(x)) for x in range(0, W + 1, 6)]
-trail_d = "M" + " L".join(f"{x} {y:.1f}" for x, y in trail)
-climb = [(x, y) for x, y in trail if centers[0] <= x <= centers[-1]]
-climb_d = "M" + " L".join(f"{x} {y:.1f}" for x, y in climb)
 
-p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-     'aria-label="How I work with data, as a trail: Collect (Earth Engine, MySQL), Process (pandas, NumPy, Jupyter), '
-     'Model (TensorFlow, scikit-learn, OpenCV), Visualize (Plotly, Streamlit), Ship (FastAPI, React, Docker). Core languages: Python and TypeScript.">']
-p.append(f"""<defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#0f1a2e"/><stop offset=".7" stop-color="#1b2a41"/><stop offset="1" stop-color="#4a3a3f"/>
-  </linearGradient>
-  <radialGradient id="sun" cx="{W-80}" cy="{H-110}" r="320" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="{SUN}" stop-opacity=".45"/><stop offset=".4" stop-color="#fb923c" stop-opacity=".15"/><stop offset="1" stop-color="{SUN}" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="rock" x1="0" y1="340" x2="0" y2="{H}" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#3b4d66"/><stop offset="1" stop-color="#1a2638"/>
-  </linearGradient>
-  <linearGradient id="path" gradientUnits="userSpaceOnUse" x1="{centers[0]}" x2="{centers[-1]}" y1="0" y2="0">
-    <stop offset="0" stop-color="{SAGE}"/><stop offset="1" stop-color="{SUN}"/>
-  </linearGradient>
-  <radialGradient id="glow"><stop offset="0" stop-color="{SUN}" stop-opacity=".9"/><stop offset="1" stop-color="{SUN}" stop-opacity="0"/></radialGradient>
-  <filter id="cloud" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
-  <clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>
-</defs>""")
-p.append('<g clip-path="url(#frame)">')
-p.append(f'<rect width="{W}" height="{H}" fill="url(#sky)"/><rect width="{W}" height="{H}" fill="url(#sun)"/>')
+def card_height(tools: list) -> int:
+    return 54 + len(tools) * 42 + 6
 
-# faint topographic contour lines
-rnd = random.Random(4)
-for k in range(9):
-    cx, cy, r0 = 760, 120, 40 + k * 34
-    pts = []
-    for a in range(0, 361, 12):
-        rr = r0 * (1 + .12 * math.sin(math.radians(a) * 3 + k) + .06 * math.sin(math.radians(a) * 7))
-        pts.append((cx + rr * 1.5 * math.cos(math.radians(a)), cy + rr * .8 * math.sin(math.radians(a))))
-    p.append('<path d="M' + " L".join(f"{x:.0f} {y:.0f}" for x, y in pts) + 'Z" fill="none" stroke="#ffffff" stroke-opacity=".035"/>')
 
-# heading + core languages
-p.append(f'<text x="{X0}" y="44" font-family="{FONT}" font-size="12" font-weight="700" letter-spacing="3" fill="{SUN}">THE TRAIL · HOW I WORK WITH DATA</text>')
-p.append(f'<text x="{X0}" y="76" font-family="{FONT}" font-size="24" font-weight="700" fill="{INK}">From raw data to shipped insight</text>')
-p.append(f'<text x="{W-24}" y="34" text-anchor="end" font-family="{FONT}" font-size="10" font-weight="700" letter-spacing="2" fill="{MUTED}">CORE LANGUAGES</text>')
-p.append(icon("sk_py.svg", 700, 44, 50))
-p.append(f'<text x="758" y="67" font-family="{FONT}" font-size="18" font-weight="700" fill="{INK}">Python</text>')
-p.append(f'<text x="758" y="85" font-family="{FONT}" font-size="11" fill="{SUN}">primary</text>')
-p.append(icon("sk_ts.svg", 836, 52, 36))
-p.append(f'<text x="878" y="68" font-family="{FONT}" font-size="13" font-weight="600" fill="{INK}">TypeScript</text>')
-p.append(f'<text x="878" y="83" font-family="{FONT}" font-size="10" fill="{MUTED}">web apps</text>')
+def data_uri(icons: Path, name: str, theme: str) -> str:
+    svg = (icons / name).read_text(encoding="utf-8")
+    for old, new in RECOLOR[theme].get(name, {}).items():
+        svg = svg.replace(old, new)
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
-# far ridge + main mountain + drifting sea of clouds
-far = [(x, ridge_y(x) - 60 + 22 * math.sin(x / 70) + 14 * math.sin(x / 31)) for x in range(0, W + 1, 8)]
-p.append('<path d="M0 ' + str(H) + " L" + " L".join(f"{x} {y:.0f}" for x, y in far) + f' L{W} {H} Z" fill="#2a3850" opacity=".55"/>')
-for k, (cy, op, dur, dx) in enumerate(((H - 52, .22, 40, 60), (H - 20, .30, 55, -50))):
-    blobs = "".join(f'<ellipse cx="{x}" cy="{cy + rnd.uniform(-6, 6):.0f}" rx="{rnd.uniform(60, 120):.0f}" ry="{rnd.uniform(10, 18):.0f}"/>'
-                    for x in range(-120, W + 160, 90))
-    p.append(f'<g fill="#e8edf2" opacity="{op}" filter="url(#cloud)">{blobs}'
-             f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} 0;0 0" dur="{dur}s" repeatCount="indefinite"/></g>')
-p.append(f'<path d="M0 {H} L{trail_d[1:]} L{W} {H} Z" fill="url(#rock)"/>')
-p.append(f'<path d="{trail_d}" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.5"/>')
 
-# stage cards with leader lines to their waypoint
-for i, (num, name, desc, tools) in enumerate(STAGES):
-    x = X0 + i * (CARD_W + GAP)
-    t = (centers[i] - centers[0]) / (centers[-1] - centers[0]) * .9
-    kt = f"0;{max(t-.001,0):.3f};{t+.03:.3f};{t+.12:.3f};1" if t else "0;.03;.12;1"
-    vals = ".22;.22;.9;.22;.22" if t else ".9;.9;.22;.22"
-    p.append(f'<rect x="{x}" y="{CARD_Y}" width="{CARD_W}" height="{CARD_H}" rx="14" fill="#0f1a2e" fill-opacity=".72" stroke="{SAGE}" stroke-opacity=".22" stroke-width="1.5">'
-             f'<animate attributeName="stroke-opacity" values="{vals}" keyTimes="{kt}" dur="{DUR}s" repeatCount="indefinite"/></rect>')
-    p.append(f'<text x="{x+16}" y="{CARD_Y+30}" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="{SUN}">{num}</text>')
-    p.append(f'<text x="{x+40}" y="{CARD_Y+30}" font-family="{FONT}" font-size="14" font-weight="800" letter-spacing="1.5" fill="{INK}">{name}</text>')
-    p.append(f'<text x="{x+16}" y="{CARD_Y+50}" font-family="{FONT}" font-size="11.5" fill="{MUTED}">{desc}</text>')
-    p.append(f'<line x1="{x+16}" y1="{CARD_Y+62}" x2="{x+CARD_W-16}" y2="{CARD_Y+62}" stroke="#ffffff" stroke-opacity=".08"/>')
-    for j, (ic, label) in enumerate(tools):
-        iy = CARD_Y + 74 + j * 45
-        p.append(icon(ic, x + 16, iy, 36))
-        p.append(f'<text x="{x+62}" y="{iy+23}" font-family="{FONT}" font-size="13" font-weight="600" fill="{INK}">{label}</text>')
-    wy = ridge_y(centers[i])
-    p.append(f'<line x1="{centers[i]}" y1="{CARD_Y+CARD_H}" x2="{centers[i]}" y2="{wy-9:.1f}" stroke="{INK}" stroke-opacity=".22" stroke-dasharray="2 4"/>')
+def icon(icons: Path, name: str, x: float, y: float, size: float, theme: str) -> str:
+    """Skillicons draw their own tile; other icons get one so they read on any page."""
+    tr = TRAIL[theme]
+    if name.startswith("sk_"):
+        uri = data_uri(icons, tr["sk"] + name[3:], theme)
+        return f'<image href="{uri}" x="{x}" y="{y}" width="{size}" height="{size}"/>'
+    pad = size * .18
+    return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size * .234:.1f}" fill="{tr["tile"]}"/>'
+            f'<image href="{data_uri(icons, name, theme)}" x="{x + pad:.1f}" y="{y + pad:.1f}" '
+            f'width="{size - 2 * pad:.1f}" height="{size - 2 * pad:.1f}"/>')
 
-# the climbed trail (fills as the hiker goes), waypoints, summit flag
-L = sum(math.dist(climb[k], climb[k + 1]) for k in range(len(climb) - 1))
-p.append(f'<path d="{climb_d}" fill="none" stroke="url(#path)" stroke-width="3" stroke-linecap="round" stroke-dasharray="{L:.0f}" stroke-dashoffset="{L:.0f}">'
-         f'<animate attributeName="stroke-dashoffset" values="{L:.0f};0;0" keyTimes="0;.9;1" dur="{DUR}s" repeatCount="indefinite"/></path>')
-labels = {0: "Basecamp", 4: "Summit · 2,926 m"}
-for i, cx in enumerate(centers):
-    wy = ridge_y(cx)
-    p.append(f'<circle cx="{cx}" cy="{wy:.1f}" r="5" fill="#0f1a2e" stroke="{INK}" stroke-width="2"/>')
-    if i in labels:
-        anchor = "start" if i == 0 else "end"
-        lx = cx + 10 if i == 0 else cx - 12
-        p.append(f'<text x="{lx}" y="{wy+22:.1f}" text-anchor="{anchor}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="{INK}" fill-opacity=".8">{labels[i]}</text>')
-fx, fy = centers[-1], ridge_y(centers[-1])
-p.append(f'<line x1="{fx}" y1="{fy-5:.1f}" x2="{fx}" y2="{fy-30:.1f}" stroke="{INK}" stroke-width="1.5"/>'
-         f'<path d="M{fx} {fy-30:.1f} l16 5 l-16 5 Z" fill="{SUN}"/>')
-p.append(f'<g><circle r="14" fill="url(#glow)"/><circle r="4.5" fill="#ffffff"/>'
-         f'<animateMotion path="{climb_d} L{climb[-1][0]} {climb[-1][1]:.1f}" keyPoints="0;1;1" keyTimes="0;.9;1" calcMode="linear" dur="{DUR}s" repeatCount="indefinite"/></g>')
-p.append("</g></svg>")
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text("\n".join(p), encoding="utf-8")
-print(f"wrote {out} ({out.stat().st_size//1024} KB)")
+
+def card_outline(x: float, top: float, ch: float) -> str:
+    """Rounded card with a notch pointing down at its waypoint (absolute M/L/C only)."""
+    r, k = 12, 12 * .5523
+    mid, b, r_ = x + CW / 2, top + ch, x + CW
+
+    def f(n):
+        return f"{n:.2f}".rstrip("0").rstrip(".")
+    pts = [f"M{f(x + r)} {f(top)}", f"L{f(r_ - r)} {f(top)}",
+           f"C{f(r_ - r + k)} {f(top)} {f(r_)} {f(top + r - k)} {f(r_)} {f(top + r)}",
+           f"L{f(r_)} {f(b - r)}",
+           f"C{f(r_)} {f(b - r + k)} {f(r_ - r + k)} {f(b)} {f(r_ - r)} {f(b)}",
+           f"L{f(mid + 7)} {f(b)}", f"L{f(mid)} {f(b + 8)}", f"L{f(mid - 7)} {f(b)}",
+           f"L{f(x + r)} {f(b)}",
+           f"C{f(x + r - k)} {f(b)} {f(x)} {f(b - r + k)} {f(x)} {f(b - r)}",
+           f"L{f(x)} {f(top + r)}",
+           f"C{f(x)} {f(top + r - k)} {f(x + r - k)} {f(top)} {f(x + r)} {f(top)} Z"]
+    return " ".join(pts)
+
+
+def contours(t: dict) -> str:
+    """Faint topographic lines following the ridge, faded out toward the top and behind cards/headline."""
+    holes = "".join(
+        f'<rect x="{X0 + i * (CW + GAP) - 6}" y="{ridge_y(CX[i]) - 30 - card_height(tl) - 6:.1f}" '
+        f'width="{CW + 12}" height="{card_height(tl) + 20}" rx="16" fill="black"/>'
+        for i, (_, tl) in enumerate(STAGES))
+    holes += f'<rect x="0" y="0" width="{W}" height="86" fill="black"/>'
+    d = ['<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">'
+         '<stop offset=".05" stop-color="white" stop-opacity="0"/><stop offset=".75" stop-color="white" stop-opacity="1"/></linearGradient>'
+         f'<mask id="bgm" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+         f'<rect width="{W}" height="{H}" fill="url(#fade)"/>{holes}</mask></defs>', '<g mask="url(#bgm)">']
+    for k in range(1, 15):
+        pts = " L".join(f"{x} {ridge_y(x) - k * 21 + 6 * math.sin(x / 97 + k * 1.7) + 3 * math.sin(x / 41 - k):.1f}"
+                        for x in range(0, W + 1, 8))
+        major = k % 5 == 0
+        d.append(f'<path d="M{pts}" fill="none" stroke="{t["acc"] if major else t["muted"]}" '
+                 f'stroke-opacity="{.55 if major else .3}" stroke-width="1"/>')
+    d.append(f'<text x="{W - 24}" y="{ridge_y(W - 24) - 5 * 21 - 4:.1f}" text-anchor="end" font-family="{MONO}" '
+             f'font-size="10" fill="{t["muted"]}" fill-opacity=".7">2,800</text>')
+    d.append("</g>")
+    return "".join(d)
+
+
+def render(theme: str, icons: Path) -> str:
+    t = THEMES[theme]
+    icons = Path(icons)
+    trail = [(x, ridge_y(x)) for x in range(0, W + 1, 6)]
+    climb = [(x, y) for x, y in trail if CX[0] <= x <= CX[-1]]
+    td = "M" + " L".join(f"{x} {y:.1f}" for x, y in trail)
+    cd = "M" + " L".join(f"{x} {y:.1f}" for x, y in climb)
+    length = sum(math.dist(climb[k], climb[k + 1]) for k in range(len(climb) - 1))
+
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+         f'role="img" aria-label="{ARIA}">',
+         contours(t)]
+    # headline + core languages
+    p.append(f'<text x="{X0}" y="58" font-family="{FONT}" font-size="34" font-weight="800" letter-spacing="-.5" '
+             f'fill="{t["ink"]}">Numbers<tspan fill="{t["acc"]}" font-weight="400" dx="10" dy="-2">→</tspan>'
+             f'<tspan dx="10" dy="2">Narratives</tspan></text>')
+    p.append(f'<text x="{W - 24}" y="24" text-anchor="end" font-family="{FONT}" font-size="10" font-weight="700" '
+             f'letter-spacing="3" fill="{t["muted"]}">CORE</text>')
+    p.append(icon(icons, "sk_py.svg", W - 122, 34, 44, theme))
+    p.append(icon(icons, "sk_ts.svg", W - 68, 34, 44, theme))
+    # mountain: faint fill + ridge line
+    p.append(f'<path d="M0 {H} L{td[1:]} L{W} {H} Z" fill="{t["acc"]}" fill-opacity="{t["accop"]}"/>')
+    p.append(f'<path d="{td}" fill="none" stroke="{t["faint"]}" stroke-width="1.5"/>')
+    # climbed trail fills in as the hiker goes
+    p.append(f'<path d="{cd}" fill="none" stroke="{t["acc"]}" stroke-width="2.5" stroke-linecap="round" '
+             f'stroke-dasharray="{length:.0f}" stroke-dashoffset="{length:.0f}">'
+             f'<animate attributeName="stroke-dashoffset" values="{length:.0f};0;0" keyTimes="0;.9;1" '
+             f'dur="{DUR:g}s" repeatCount="indefinite"/></path>')
+    # stage cards stepped above their waypoints; only the summit card stays highlighted
+    for i, (name, tools) in enumerate(STAGES):
+        x = X0 + i * (CW + GAP)
+        wy = ridge_y(CX[i])
+        ch = card_height(tools)
+        bottom = wy - 30
+        top = bottom - ch
+        summit = i == 4
+        tprog = (CX[i] - CX[0]) / (CX[-1] - CX[0]) * .9
+        if tprog:
+            kt = f"0;{max(tprog - .001, 0):.3f};{tprog + .03:.3f};{tprog + .16:.3f};1"
+            vals = f"{t['faint']};{t['faint']};{t['acc']};{t['faint']};{t['faint']}"
+        else:
+            kt = "0;.03;.16;1"
+            vals = f"{t['acc']};{t['acc']};{t['faint']};{t['faint']}"
+        flash = "" if summit else (f'<animate attributeName="stroke" values="{vals}" keyTimes="{kt}" '
+                                   f'dur="{DUR:g}s" repeatCount="indefinite"/>')
+        p.append(f'<path d="{card_outline(x, top, ch)}" fill="{t["acc"] if summit else "none"}" '
+                 f'fill-opacity="{.07 if summit else 0}" stroke="{t["acc"] if summit else t["faint"]}" '
+                 f'stroke-width="1.25">{flash}</path>')
+        p.append(f'<text x="{x + 16}" y="{top + 28}" font-family="{MONO}" font-size="11" font-weight="700" '
+                 f'fill="{t["acc"]}">0{i + 1}</text>')
+        p.append(f'<text x="{x + 38}" y="{top + 28}" font-family="{FONT}" font-size="12.5" font-weight="800" '
+                 f'letter-spacing="1.6" fill="{t["ink"]}">{name}</text>')
+        p.append(f'<line x1="{x + 16}" y1="{top + 42}" x2="{x + CW - 16}" y2="{top + 42}" stroke="{t["faint"]}"/>')
+        for j, (ic, label) in enumerate(tools):
+            iy = top + 52 + j * 42
+            p.append(icon(icons, ic, x + 16, iy, 32, theme))
+            p.append(f'<text x="{x + 58}" y="{iy + 21}" font-family="{FONT}" font-size="13" font-weight="600" '
+                     f'fill="{t["ink"]}">{label}</text>')
+        p.append(f'<line x1="{CX[i]}" y1="{bottom + 8}" x2="{CX[i]}" y2="{wy - 7:.1f}" '
+                 f'stroke="{t["acc"] if summit else t["faint"]}" stroke-width="1.25"/>')
+        p.append(f'<circle cx="{CX[i]}" cy="{wy:.1f}" r="4.5" fill="{t["acc"] if summit else "none"}" '
+                 f'stroke="{t["acc"]}" stroke-width="2"/>')
+    # summit flag, labels, hiker
+    fx, fy = CX[-1], ridge_y(CX[-1])
+    p.append(f'<line x1="{fx}" y1="{fy - 6:.1f}" x2="{fx}" y2="{fy - 30:.1f}" stroke="{t["ink"]}" stroke-width="1.5"/>'
+             f'<path d="M{fx} {fy - 30:.1f} L{fx + 15} {fy - 25:.1f} L{fx} {fy - 20:.1f} Z" fill="{t["acc"]}"/>')
+    p.append(f'<text x="{CX[0]}" y="{ridge_y(CX[0]) + 24:.1f}" text-anchor="middle" font-family="{FONT}" '
+             f'font-size="11" fill="{t["muted"]}">Basecamp</text>')
+    p.append(f'<text x="{fx}" y="{fy + 24:.1f}" text-anchor="middle" font-family="{FONT}" font-size="11" '
+             f'fill="{t["muted"]}">Summit · 2,926 m</text>')
+    p.append(f'<circle r="5" fill="{t["acc"]}"><animateMotion path="{cd}" keyPoints="0;1;1" keyTimes="0;.9;1" '
+             f'calcMode="linear" dur="{DUR:g}s" repeatCount="indefinite"/></circle>')
+    p.append("</svg>")
+    return "\n".join(p)
+
+
+def main(icons_dir: str, out_dir: str) -> None:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for theme in THEMES:
+        path = out / f"stack-trail-{theme}.svg"
+        path.write_text(render(theme, Path(icons_dir)), encoding="utf-8")
+        print(f"wrote {path} ({path.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
