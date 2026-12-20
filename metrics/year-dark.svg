@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="474" viewBox="0 0 900 474" role="img" aria-label="414 contributions in the last 12 months">
-<text x="0" y="22" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e6edf3">414<tspan font-size="13" font-weight="400" fill="#8b949e" dx="8">contributions, last 12 months</tspan></text>
-<polygon points="120,190 126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,190.0 200.0,181.4 214.7,188.3 229.4,190.0 244.2,179.7 258.9,172.8 273.6,190.0 288.4,190.0 303.1,190.0 317.8,183.1 332.6,183.1 347.3,140.0 362.0,114.1 376.8,148.6 391.5,112.4 406.2,40.0 421.0,165.9 435.7,190.0 450.4,190.0 465.2,153.8 479.9,186.6 494.6,177.9 509.4,183.1 524.1,190.0 538.8,190.0 553.6,171.0 568.3,190.0 583.0,190.0 597.8,190.0 612.5,181.4 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,190.0 700.9,186.6 715.6,176.2 730.4,190.0 745.1,190.0 759.8,174.5 774.6,190.0 789.3,190.0 804.0,114.1 818.8,190.0 833.5,186.6 848.2,179.7 863.0,155.5 877.7,190.0 884,190" fill="#f59e0b" fill-opacity=".14"/>
-<polyline points="126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,190.0 200.0,181.4 214.7,188.3 229.4,190.0 244.2,179.7 258.9,172.8 273.6,190.0 288.4,190.0 303.1,190.0 317.8,183.1 332.6,183.1 347.3,140.0 362.0,114.1 376.8,148.6 391.5,112.4 406.2,40.0 421.0,165.9 435.7,190.0 450.4,190.0 465.2,153.8 479.9,186.6 494.6,177.9 509.4,183.1 524.1,190.0 538.8,190.0 553.6,171.0 568.3,190.0 583.0,190.0 597.8,190.0 612.5,181.4 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,190.0 700.9,186.6 715.6,176.2 730.4,190.0 745.1,190.0 759.8,174.5 774.6,190.0 789.3,190.0 804.0,114.1 818.8,190.0 833.5,186.6 848.2,179.7 863.0,155.5 877.7,190.0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="496" viewBox="0 0 900 496" role="img" aria-label="423 contributions in the last 12 months">
+<text x="0" y="22" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e6edf3">423<tspan font-size="13" font-weight="400" fill="#8b949e" dx="8">contributions, last 12 months</tspan></text>
+<polygon points="120,190 126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,190.0 200.0,181.4 214.7,188.3 229.4,190.0 244.2,179.7 258.9,172.8 273.6,190.0 288.4,190.0 303.1,190.0 317.8,183.1 332.6,183.1 347.3,140.0 362.0,114.1 376.8,148.6 391.5,112.4 406.2,40.0 421.0,165.9 435.7,190.0 450.4,190.0 465.2,153.8 479.9,186.6 494.6,177.9 509.4,183.1 524.1,190.0 538.8,190.0 553.6,171.0 568.3,190.0 583.0,190.0 597.8,190.0 612.5,181.4 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,190.0 700.9,186.6 715.6,176.2 730.4,190.0 745.1,190.0 759.8,174.5 774.6,190.0 789.3,190.0 804.0,114.1 818.8,190.0 833.5,186.6 848.2,179.7 863.0,155.5 877.7,174.5 884,190" fill="#f59e0b" fill-opacity=".14"/>
+<polyline points="126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,190.0 200.0,181.4 214.7,188.3 229.4,190.0 244.2,179.7 258.9,172.8 273.6,190.0 288.4,190.0 303.1,190.0 317.8,183.1 332.6,183.1 347.3,140.0 362.0,114.1 376.8,148.6 391.5,112.4 406.2,40.0 421.0,165.9 435.7,190.0 450.4,190.0 465.2,153.8 479.9,186.6 494.6,177.9 509.4,183.1 524.1,190.0 538.8,190.0 553.6,171.0 568.3,190.0 583.0,190.0 597.8,190.0 612.5,181.4 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,190.0 700.9,186.6 715.6,176.2 730.4,190.0 745.1,190.0 759.8,174.5 774.6,190.0 789.3,190.0 804.0,114.1 818.8,190.0 833.5,186.6 848.2,179.7 863.0,155.5 877.7,174.5" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
 <line x1="120" y1="190" x2="884" y2="190" stroke="#30363d"/>
 <text x="108" y="190" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">per week</text>
 <text x="108" y="50" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">peak 87</text>
-<line x1="128.4" y1="190" x2="128.4" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="131.4" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jan</text>
-<line x1="193.7" y1="190" x2="193.7" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="196.7" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Feb</text>
-<line x1="252.6" y1="190" x2="252.6" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="255.6" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Mar</text>
-<line x1="317.8" y1="190" x2="317.8" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="320.8" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Apr</text>
-<line x1="381.0" y1="190" x2="381.0" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="384.0" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">May</text>
-<line x1="446.2" y1="190" x2="446.2" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="449.2" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jun</text>
-<line x1="509.4" y1="190" x2="509.4" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="512.4" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jul</text>
-<line x1="574.6" y1="190" x2="574.6" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="577.6" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Aug</text>
-<line x1="639.9" y1="190" x2="639.9" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="642.9" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Sep</text>
-<line x1="703.0" y1="190" x2="703.0" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="706.0" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Oct</text>
-<line x1="768.2" y1="190" x2="768.2" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="771.2" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Nov</text>
-<line x1="831.4" y1="190" x2="831.4" y2="450" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="834.4" y="466" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Dec</text>
+<line x1="128.4" y1="190" x2="128.4" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="131.4" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jan</text>
+<line x1="193.7" y1="190" x2="193.7" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="196.7" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Feb</text>
+<line x1="252.6" y1="190" x2="252.6" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="255.6" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Mar</text>
+<line x1="317.8" y1="190" x2="317.8" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="320.8" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Apr</text>
+<line x1="381.0" y1="190" x2="381.0" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="384.0" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">May</text>
+<line x1="446.2" y1="190" x2="446.2" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="449.2" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jun</text>
+<line x1="509.4" y1="190" x2="509.4" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="512.4" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jul</text>
+<line x1="574.6" y1="190" x2="574.6" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="577.6" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Aug</text>
+<line x1="639.9" y1="190" x2="639.9" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="642.9" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Sep</text>
+<line x1="703.0" y1="190" x2="703.0" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="706.0" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Oct</text>
+<line x1="768.2" y1="190" x2="768.2" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="771.2" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Nov</text>
+<line x1="831.4" y1="190" x2="831.4" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="834.4" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Dec</text>
 <text x="108" y="228" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Bookstore</text>
 <line x1="195.8" y1="224" x2="205.2" y2="224" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
 <circle cx="195.8" cy="224" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
@@ -94,4 +94,7 @@
 <text x="108" y="426" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Recall</text>
 <line x1="829.3" y1="422" x2="830.3" y2="422" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
 <circle cx="829.3" cy="422" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
+<text x="108" y="448" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Companion-v2</text>
+<line x1="871.4" y1="444" x2="872.4" y2="444" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="871.4" cy="444" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
 </svg>
