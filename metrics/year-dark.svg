@@ -1,100 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="496" viewBox="0 0 900 496" role="img" aria-label="423 contributions in the last 12 months">
 <text x="0" y="22" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e6edf3">423<tspan font-size="13" font-weight="400" fill="#8b949e" dx="8">contributions, last 12 months</tspan></text>
-<polygon points="120,190 126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,190.0 200.0,181.4 214.7,188.3 229.4,190.0 244.2,179.7 258.9,172.8 273.6,190.0 288.4,190.0 303.1,190.0 317.8,183.1 332.6,183.1 347.3,140.0 362.0,114.1 376.8,148.6 391.5,112.4 406.2,40.0 421.0,165.9 435.7,190.0 450.4,190.0 465.2,153.8 479.9,186.6 494.6,177.9 509.4,183.1 524.1,190.0 538.8,190.0 553.6,171.0 568.3,190.0 583.0,190.0 597.8,190.0 612.5,181.4 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,190.0 700.9,186.6 715.6,176.2 730.4,190.0 745.1,190.0 759.8,174.5 774.6,190.0 789.3,190.0 804.0,114.1 818.8,190.0 833.5,186.6 848.2,179.7 863.0,155.5 877.7,174.5 884,190" fill="#f59e0b" fill-opacity=".14"/>
-<polyline points="126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,190.0 200.0,181.4 214.7,188.3 229.4,190.0 244.2,179.7 258.9,172.8 273.6,190.0 288.4,190.0 303.1,190.0 317.8,183.1 332.6,183.1 347.3,140.0 362.0,114.1 376.8,148.6 391.5,112.4 406.2,40.0 421.0,165.9 435.7,190.0 450.4,190.0 465.2,153.8 479.9,186.6 494.6,177.9 509.4,183.1 524.1,190.0 538.8,190.0 553.6,171.0 568.3,190.0 583.0,190.0 597.8,190.0 612.5,181.4 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,190.0 700.9,186.6 715.6,176.2 730.4,190.0 745.1,190.0 759.8,174.5 774.6,190.0 789.3,190.0 804.0,114.1 818.8,190.0 833.5,186.6 848.2,179.7 863.0,155.5 877.7,174.5" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="120,190 126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,181.4 200.0,188.3 214.7,190.0 229.4,179.7 244.2,172.8 258.9,190.0 273.6,190.0 288.4,190.0 303.1,183.1 317.8,183.1 332.6,140.0 347.3,114.1 362.0,148.6 376.8,112.4 391.5,40.0 406.2,165.9 421.0,190.0 435.7,190.0 450.4,153.8 465.2,186.6 479.9,177.9 494.6,183.1 509.4,190.0 524.1,190.0 538.8,171.0 553.6,190.0 568.3,190.0 583.0,190.0 597.8,181.4 612.5,190.0 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,186.6 700.9,176.2 715.6,190.0 730.4,190.0 745.1,174.5 759.8,190.0 774.6,190.0 789.3,114.1 804.0,190.0 818.8,186.6 833.5,179.7 848.2,155.5 863.0,174.5 877.7,190.0 884,190" fill="#f59e0b" fill-opacity=".14"/>
+<polyline points="126.3,190.0 141.0,190.0 155.8,190.0 170.5,190.0 185.2,181.4 200.0,188.3 214.7,190.0 229.4,179.7 244.2,172.8 258.9,190.0 273.6,190.0 288.4,190.0 303.1,183.1 317.8,183.1 332.6,140.0 347.3,114.1 362.0,148.6 376.8,112.4 391.5,40.0 406.2,165.9 421.0,190.0 435.7,190.0 450.4,153.8 465.2,186.6 479.9,177.9 494.6,183.1 509.4,190.0 524.1,190.0 538.8,171.0 553.6,190.0 568.3,190.0 583.0,190.0 597.8,181.4 612.5,190.0 627.2,190.0 642.0,190.0 656.7,190.0 671.4,190.0 686.2,186.6 700.9,176.2 715.6,190.0 730.4,190.0 745.1,174.5 759.8,190.0 774.6,190.0 789.3,114.1 804.0,190.0 818.8,186.6 833.5,179.7 848.2,155.5 863.0,174.5 877.7,190.0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
 <line x1="120" y1="190" x2="884" y2="190" stroke="#30363d"/>
 <text x="108" y="190" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">per week</text>
 <text x="108" y="50" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">peak 87</text>
-<line x1="128.4" y1="190" x2="128.4" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="131.4" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jan</text>
-<line x1="193.7" y1="190" x2="193.7" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="196.7" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Feb</text>
-<line x1="252.6" y1="190" x2="252.6" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="255.6" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Mar</text>
-<line x1="317.8" y1="190" x2="317.8" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="320.8" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Apr</text>
-<line x1="381.0" y1="190" x2="381.0" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="384.0" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">May</text>
-<line x1="446.2" y1="190" x2="446.2" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="449.2" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jun</text>
-<line x1="509.4" y1="190" x2="509.4" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="512.4" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jul</text>
-<line x1="574.6" y1="190" x2="574.6" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="577.6" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Aug</text>
-<line x1="639.9" y1="190" x2="639.9" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="642.9" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Sep</text>
-<line x1="703.0" y1="190" x2="703.0" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="706.0" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Oct</text>
-<line x1="768.2" y1="190" x2="768.2" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="771.2" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Nov</text>
-<line x1="831.4" y1="190" x2="831.4" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
-<text x="834.4" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Dec</text>
+<line x1="178.9" y1="190" x2="178.9" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="181.9" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Feb</text>
+<line x1="237.9" y1="190" x2="237.9" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="240.9" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Mar</text>
+<line x1="303.1" y1="190" x2="303.1" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="306.1" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Apr</text>
+<line x1="366.2" y1="190" x2="366.2" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="369.2" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">May</text>
+<line x1="431.5" y1="190" x2="431.5" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="434.5" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jun</text>
+<line x1="494.6" y1="190" x2="494.6" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="497.6" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Jul</text>
+<line x1="559.9" y1="190" x2="559.9" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="562.9" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Aug</text>
+<line x1="625.1" y1="190" x2="625.1" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="628.1" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Sep</text>
+<line x1="688.3" y1="190" x2="688.3" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="691.3" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Oct</text>
+<line x1="753.5" y1="190" x2="753.5" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="756.5" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Nov</text>
+<line x1="816.7" y1="190" x2="816.7" y2="472" stroke="#30363d" stroke-dasharray="2 4"/>
+<text x="819.7" y="488" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">Dec</text>
 <text x="108" y="228" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Bookstore</text>
-<line x1="195.8" y1="224" x2="205.2" y2="224" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="195.8" cy="224" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="204.2" cy="224" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="181.0" y1="224" x2="190.5" y2="224" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="181.0" cy="224" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="189.5" cy="224" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="250" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">AviLight</text>
-<line x1="244.2" y1="246" x2="417.8" y2="246" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<line x1="229.4" y1="246" x2="403.0" y2="246" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="229.4" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="231.5" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="240.0" cy="246" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="242.1" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
 <circle cx="244.2" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="246.3" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="254.7" cy="246" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="256.8" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="258.9" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="309.4" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
 <circle cx="324.2" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="338.9" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="341.0" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="347.3" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="326.3" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="332.6" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="334.7" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="338.9" cy="246" r="5.7" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="341.0" cy="246" r="7.5" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="343.1" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
 <circle cx="349.4" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="353.6" cy="246" r="5.7" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="355.7" cy="246" r="7.5" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="357.8" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="364.1" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="370.5" cy="246" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="374.7" cy="246" r="5.2" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="376.8" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="385.2" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="389.4" cy="246" r="6.1" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="391.5" cy="246" r="5.7" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="393.6" cy="246" r="4.9" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="355.7" cy="246" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="359.9" cy="246" r="5.2" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="362.0" cy="246" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="370.5" cy="246" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="374.7" cy="246" r="6.1" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="376.8" cy="246" r="5.7" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="378.9" cy="246" r="4.9" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="381.0" cy="246" r="7.2" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="385.2" cy="246" r="5.9" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="387.3" cy="246" r="6.5" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="389.4" cy="246" r="9.0" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="391.5" cy="246" r="6.5" fill="#f59e0b" fill-opacity=".85"/>
 <circle cx="395.7" cy="246" r="7.2" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="399.9" cy="246" r="5.9" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="402.0" cy="246" r="6.5" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="404.1" cy="246" r="9.0" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="406.2" cy="246" r="6.5" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="410.4" cy="246" r="7.2" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="412.6" cy="246" r="5.9" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="414.7" cy="246" r="6.7" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="416.8" cy="246" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="397.8" cy="246" r="5.9" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="399.9" cy="246" r="6.7" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="402.0" cy="246" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="272" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Prism</text>
-<line x1="473.6" y1="268" x2="480.9" y2="268" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="473.6" cy="268" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="479.9" cy="268" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="458.9" y1="268" x2="466.2" y2="268" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="458.9" cy="268" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="465.2" cy="268" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="294" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">SynThesis</text>
-<line x1="496.7" y1="290" x2="554.6" y2="290" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="496.7" cy="290" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="498.8" cy="290" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="551.5" cy="290" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="553.6" cy="290" r="5.7" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="482.0" y1="290" x2="539.8" y2="290" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="482.0" cy="290" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="484.1" cy="290" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="536.7" cy="290" r="4.3" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="538.8" cy="290" r="5.7" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="316" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Drape</text>
-<line x1="606.2" y1="312" x2="607.2" y2="312" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="606.2" cy="312" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="591.4" y1="312" x2="592.4" y2="312" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="591.4" cy="312" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="338" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Boses</text>
-<line x1="719.8" y1="334" x2="722.9" y2="334" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="719.8" cy="334" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
-<circle cx="721.9" cy="334" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="705.1" y1="334" x2="708.2" y2="334" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="705.1" cy="334" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<circle cx="707.2" cy="334" r="4.6" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="360" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">BusTrack</text>
-<line x1="753.5" y1="356" x2="754.5" y2="356" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="753.5" cy="356" r="5.9" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="738.8" y1="356" x2="739.8" y2="356" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="738.8" cy="356" r="5.9" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="382" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">NASA Space Apps</text>
-<line x1="797.7" y1="378" x2="798.7" y2="378" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="797.7" cy="378" r="7.0" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="783.0" y1="378" x2="784.0" y2="378" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="783.0" cy="378" r="7.0" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="404" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">SellerWise</text>
-<line x1="810.3" y1="400" x2="811.3" y2="400" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="810.3" cy="400" r="8.6" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="795.6" y1="400" x2="796.6" y2="400" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="795.6" cy="400" r="8.6" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="426" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Recall</text>
-<line x1="829.3" y1="422" x2="830.3" y2="422" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="829.3" cy="422" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="814.5" y1="422" x2="815.5" y2="422" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="814.5" cy="422" r="3.3" fill="#f59e0b" fill-opacity=".85"/>
 <text x="108" y="448" text-anchor="end" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Companion-v2</text>
-<line x1="871.4" y1="444" x2="872.4" y2="444" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
-<circle cx="871.4" cy="444" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
+<line x1="856.6" y1="444" x2="857.6" y2="444" stroke="#f59e0b" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+<circle cx="856.6" cy="444" r="3.8" fill="#f59e0b" fill-opacity=".85"/>
 </svg>
